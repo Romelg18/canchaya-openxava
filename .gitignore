@@ -1,0 +1,34 @@
+# Maven / Java
+target/
+*.class
+
+# IDEs
+.idea/
+.vscode/
+.project
+.classpath
+.settings/
+
+# Logs
+*.log
+
+# Sistema operativo
+.DS_Store
+Thumbs.db
+
+# Archivos temporales
+*.tmp
+*.bak
+
+# OpenXava / ejecución local
+workspace/
+.metadata/
+
+# Base de datos local si existe
+*.db
+*.mv.db
+*.trace.db
+
+# Archivos sensibles
+*.env
+application-secrets.properties
