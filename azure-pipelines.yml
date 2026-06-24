@@ -1,0 +1,20 @@
+trigger:
+  branches:
+    include:
+      - main
+      - master
+
+pool:
+  vmImage: 'ubuntu-latest'
+
+steps:
+  - task: Maven@4
+    displayName: 'Compilar y ejecutar pruebas automatizadas de CanchaYA'
+    inputs:
+      mavenPomFile: 'pom.xml'
+      goals: 'clean test -DskipTests=false -Dmaven.test.skip=false'
+      publishJUnitResults: true
+      testResultsFiles: '**/surefire-reports/TEST-*.xml'
+      javaHomeOption: 'JDKVersion'
+      jdkVersionOption: '1.17'
+      mavenVersionOption: 'Default'
