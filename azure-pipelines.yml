@@ -5,16 +5,20 @@ trigger:
       - master
 
 pool:
-  vmImage: 'ubuntu-latest'
+  name: Default
 
 steps:
-  - task: Maven@4
+  - script: mvn -version
+    displayName: 'Verificar Java y Maven'
+
+  - script: mvn clean test -DskipTests=false -Dmaven.test.skip=false
     displayName: 'Compilar y ejecutar pruebas automatizadas de CanchaYA'
+
+  - task: PublishTestResults@2
+    displayName: 'Publicar resultados de pruebas JUnit'
+    condition: succeededOrFailed()
     inputs:
-      mavenPomFile: 'pom.xml'
-      goals: 'clean test -DskipTests=false -Dmaven.test.skip=false'
-      publishJUnitResults: true
+      testResultsFormat: 'JUnit'
       testResultsFiles: '**/surefire-reports/TEST-*.xml'
-      javaHomeOption: 'JDKVersion'
-      jdkVersionOption: '1.17'
-      mavenVersionOption: 'Default'
+      failTaskOnFailedTests: true
+      testRunTitle: 'Pruebas automatizadas CanchaYA'
