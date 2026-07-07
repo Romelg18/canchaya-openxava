@@ -26,6 +26,17 @@ class HorarioValidatorTest {
 
         assertTrue(resultado);
     }
+    // VL-12: valor límite adicional (frontera superior) — día siguiente a hoy.
+    // Junto con noDebeAceptarFechaPasada (VL-10, ayer) y debeAceptarFechaActualOFutura
+    // (VL-11, hoy) completa el trío de valores límite de la regla "fecha no anterior a hoy".
+    @Test
+    void debeAceptarFechaFutura() {
+        LocalDate fechaManana = LocalDate.now().plusDays(1);
+
+        boolean resultado = HorarioValidator.fechaValida(fechaManana);
+
+        assertTrue(resultado);
+    }
 
     @Test
     void noDebeAceptarHoraFinAntesDeHoraInicio() {

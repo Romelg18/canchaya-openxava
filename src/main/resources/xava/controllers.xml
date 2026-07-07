@@ -32,5 +32,11 @@ https://github.com/openxava/openxava/blob/master/openxavatest/src/main/resources
     	</action>
 	</controller>    
     -->
-    
+    <!-- Caso de uso "Cancelar Reserva" (sección 3.9 del diseño de pruebas) -->
+    <!--<controller name="Reserva">
+        <extends controller="Typical"/>
+        <action name="cancelar" mode="detail"
+            class="com.canchaya.canchaya.actions.CancelarReservaAction"/>
+    </controller>-->
+
 </controllers>
