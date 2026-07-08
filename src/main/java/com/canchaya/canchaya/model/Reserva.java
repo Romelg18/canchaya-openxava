@@ -97,28 +97,7 @@ public class Reserva {
             Duration duracion = Duration.between(horario.getHoraInicio(), horario.getHoraFin());
             long minutosReserva = duracion.toMinutes();
             String nombreDeporte = cancha.getTipoDeporte().getNombre();
-
-            if (nombreDeporte.equalsIgnoreCase("Fútbol")) {
-                if (minutosReserva > 120) {
-                    throw new IllegalArgumentException(
-                        "Error: La reserva para Fútbol no puede exceder los 120 minutos. Tiempo intentado: "
-                        + minutosReserva + " min."
-                    );
-                }
-            } else if (nombreDeporte.equalsIgnoreCase("Básquet")) {
-                if (minutosReserva > 180) {
-                    throw new IllegalArgumentException(
-                        "Error: La reserva para Básquet no puede exceder los 180 minutos. Tiempo intentado: "
-                        + minutosReserva + " min."
-                    );
-                }
-            } else {
-                if (minutosReserva > 60) {
-                    throw new IllegalArgumentException(
-                        "Error: Para este deporte estándar, la reserva no puede exceder los 60 minutos."
-                    );
-                }
-            }
+            validarDuracionPorTipoDeporte(nombreDeporte, minutosReserva);
         }
 
         // 4. Asignar estado por defecto
@@ -140,5 +119,33 @@ public class Reserva {
 
     public boolean estaDisponibleParaNuevaReserva() {
         return ESTADO_CANCELADA.equalsIgnoreCase(estado);
+    }
+
+    public static void validarDuracionPorTipoDeporte(String nombreDeporte, long minutosReserva) {
+        if (nombreDeporte == null) {
+            return;
+        }
+
+        if (nombreDeporte.equalsIgnoreCase("Fútbol")) {
+            if (minutosReserva > 120) {
+                throw new IllegalArgumentException(
+                    "Error: La reserva para Fútbol no puede exceder los 120 minutos. Tiempo intentado: "
+                    + minutosReserva + " min."
+                );
+            }
+        } else if (nombreDeporte.equalsIgnoreCase("Básquet")) {
+            if (minutosReserva > 180) {
+                throw new IllegalArgumentException(
+                    "Error: La reserva para Básquet no puede exceder los 180 minutos. Tiempo intentado: "
+                    + minutosReserva + " min."
+                );
+            }
+        } else {
+            if (minutosReserva > 60) {
+                throw new IllegalArgumentException(
+                    "Error: Para este deporte estándar, la reserva no puede exceder los 60 minutos."
+                );
+            }
+        }
     }
 }
