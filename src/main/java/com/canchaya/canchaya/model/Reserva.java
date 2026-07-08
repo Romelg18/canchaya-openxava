@@ -25,6 +25,9 @@ import lombok.Setter;
 @Setter
 public class Reserva {
 
+    private static final String ESTADO_ACTIVA = "Activa";
+    private static final String ESTADO_CANCELADA = "Cancelada";
+
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
@@ -50,7 +53,7 @@ public class Reserva {
 
     @Required
     @Column(length = 30, nullable = false)
-    private String estado = "Activa";
+    private String estado = ESTADO_ACTIVA;
 
     @PrePersist
     @PreUpdate
@@ -94,37 +97,55 @@ public class Reserva {
             Duration duracion = Duration.between(horario.getHoraInicio(), horario.getHoraFin());
             long minutosReserva = duracion.toMinutes();
             String nombreDeporte = cancha.getTipoDeporte().getNombre();
-
-            if (nombreDeporte.equalsIgnoreCase("Fútbol")) {
-                if (minutosReserva > 120) {
-                    throw new IllegalArgumentException(
-                        "Error: La reserva para Fútbol no puede exceder los 120 minutos. Tiempo intentado: "
-                        + minutosReserva + " min."
-                    );
-                }
-            } else if (nombreDeporte.equalsIgnoreCase("Básquet")) {
-                if (minutosReserva > 180) {
-                    throw new IllegalArgumentException(
-                        "Error: La reserva para Básquet no puede exceder los 180 minutos. Tiempo intentado: "
-                        + minutosReserva + " min."
-                    );
-                }
-            } else {
-                if (minutosReserva > 60) {
-                    throw new IllegalArgumentException(
-                        "Error: Para este deporte estándar, la reserva no puede exceder los 60 minutos."
-                    );
-                }
-            }
+            validarDuracionPorTipoDeporte(nombreDeporte, minutosReserva);
         }
 
         // 4. Asignar estado por defecto
         if (estado == null || estado.isBlank()) {
-            estado = "Activa";
+            estado = ESTADO_ACTIVA;
         }
     }
 
     public void cancelar() {
-        this.estado = "Cancelada";
+        if (!estaActiva()) {
+            throw new IllegalStateException("La reserva ya está cancelada.");
+        }
+        this.estado = ESTADO_CANCELADA;
+    }
+
+    public boolean estaActiva() {
+        return ESTADO_ACTIVA.equalsIgnoreCase(estado);
+    }
+
+    public boolean estaDisponibleParaNuevaReserva() {
+        return ESTADO_CANCELADA.equalsIgnoreCase(estado);
+    }
+
+    public static void validarDuracionPorTipoDeporte(String nombreDeporte, long minutosReserva) {
+        if (nombreDeporte == null) {
+            return;
+        }
+
+        if (nombreDeporte.equalsIgnoreCase("Fútbol")) {
+            if (minutosReserva > 120) {
+                throw new IllegalArgumentException(
+                    "Error: La reserva para Fútbol no puede exceder los 120 minutos. Tiempo intentado: "
+                    + minutosReserva + " min."
+                );
+            }
+        } else if (nombreDeporte.equalsIgnoreCase("Básquet")) {
+            if (minutosReserva > 180) {
+                throw new IllegalArgumentException(
+                    "Error: La reserva para Básquet no puede exceder los 180 minutos. Tiempo intentado: "
+                    + minutosReserva + " min."
+                );
+            }
+        } else {
+            if (minutosReserva > 60) {
+                throw new IllegalArgumentException(
+                    "Error: Para este deporte estándar, la reserva no puede exceder los 60 minutos."
+                );
+            }
+        }
     }
 }
